@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wheel Spinner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔄</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <div class="wheel-section">
+            <div class="wheel-container">
+                <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                <div class="arrow"></div>
+            </div>
+            <button id="spinBtn" class="spin-btn">Spin</button>
+            
+            <!-- Speed Control -->
+            <div class="speed-control">
+                <label for="speedControl">
+                    <span>⚡</span> Speed
+                </label>
+                <input type="range" id="speedControl" min="0.5" max="3.0" step="0.5" value="1.0">
+                <span id="speedValue">2.0x</span>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="header">
+                <div class="tabs">
+                    <button class="tab active" id="entriesTab">Entries <span class="badge">9</span></button>
+                    <button class="tab" id="resultsTab">Results <span class="badge-results">0</span></button>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn" id="shuffleBtn">🔀 Shuffle</button>
+                <button class="control-btn" id="sortBtn">📊 Sort</button>
+                <button class="control-btn" id="langBtn">🇬🇪</button>
+                <button class="control-btn" id="themeBtn">🌙</button>
+                    <button class="control-btn" id="clearAllBtn">🗑️ Clear all</button>
+
+            </div>
+
+            <div class="add-entry-section">
+                <input type="text" id="entryName" placeholder="Element name..." maxlength="20">
+                <input type="color" id="entryColor" value="#667eea">
+                <button id="addEntryBtn" class="add-btn">+ Add</button>
+            </div>
+
+            <div class="entries-list" id="entriesList"></div>
+            <div class="results-list" id="resultsList" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <div id="winnerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>We have a winner!</span>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h1 id="winnerText"></h1>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn close-btn" id="closeBtn">Close</button>
+                <button class="modal-btn remove-btn" id="removeBtn">Remove</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
